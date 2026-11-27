@@ -23,6 +23,9 @@ def main() -> int:
     # The gate needs 1-20 UTF-8 characters, not only whitespace.
     if not 1 <= len(WORD) <= 20 or not WORD.strip():
         raise SystemExit("word fails the 1-20 character gate")
+    # Exactly one word: a single token, no spaces or separators.
+    if len(WORD.split()) != 1:
+        raise SystemExit("word must be exactly one token")
     # The grader mounts /output: create it if absent, never remove it.
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     # No trailing newline: the file is exactly the word, nothing else.
